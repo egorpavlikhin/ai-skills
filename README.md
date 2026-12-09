@@ -8,6 +8,7 @@ This repository contains skills for AI coding agents. A skill is a folder with a
 | --- | --- |
 | [dotnet-engineering-handbook](skills/dotnet-engineering-handbook/SKILL.md) | A .NET and C# engineering handbook in 39 chapters. It covers design, data access, testing, performance, delivery, operations, security and C# in Unity. |
 | [unreal-engine-handbook](skills/unreal-engine-handbook/SKILL.md) | An Unreal Engine handbook in 30 chapters. It covers the object model, C++ and Blueprints, rendering and performance, builds, version control, packaging, networking, testing, licensing and engine upgrades. It also has a case study and tabletop exercises. |
+| [react-handbook](skills/react-handbook/SKILL.md) | A React 19 engineering handbook in 30 chapters. It covers the rendering model, state, data fetching, forms and Actions, Server Components, frameworks, styling, accessibility, TypeScript, testing, debugging, the React Compiler, performance, supply chain, delivery, security and migration. It also has a case study and tabletop exercises. |
 
 ## Repository structure
 
@@ -107,6 +108,39 @@ The authors examined version-specific claims against the Unreal Engine documenta
 - Nobody compiled the Unreal C++ examples. Build and test each example before you use it.
 - The licensing chapter is not legal advice. Read the current Epic license terms before you make a decision.
 - The handbook is not official Epic Games material.
+
+## The react-handbook skill
+
+The handbook gives practical guidance for React 19 applications. It describes React 19.3 and the React Compiler 1.0. Each chapter contains decision tests, worked examples and a review checklist. Class components and other legacy patterns are only in the migration chapter. The last three chapters contain a case study, tabletop exercises and review cases.
+
+### Sources
+
+The authors used the same Hacker News dataset at revision `9370e02`. The latest comment in the dataset is from 8 December 2026. The research had four steps:
+
+1. The authors scanned 39,821,882 items from January 2016 to December 2026.
+2. A filter found 117,519 candidate comments. A candidate is in a thread with a React title, or it contains React terms such as hook names. The filter removed hiring posts. 63,773 candidates are from 2023 to 2026.
+3. The authors read the candidates and their parent comments for each chapter. The authors preferred comments from 2026 and 2025. Older comments give history or describe behavior that still applies in React 19.
+4. The chapters cite 575 comments. The authors examined each cited comment against the dataset.
+
+The cited comments by year:
+
+| Years | Comments |
+| --- | --- |
+| 2022 to 2023 | 7 |
+| 2024 | 51 |
+| 2025 | 283 |
+| 2026 | 234 |
+
+The authors examined version-specific claims against react.dev and the documentation of each framework. The chapters mark recommendations that come from the authors and not from a source.
+
+The authors type-checked the code examples with TypeScript against React 19.3.1. The authors also ran 231 tests on the examples with Vitest and React Testing Library.
+
+### Limits
+
+- A Hacker News comment is the report of one person. It does not show industry consensus.
+- React, Next.js and React Router change often. Examine version-specific claims against the current documentation.
+- Some examples need a server framework or a browser. These examples include Next.js pages, Server Functions and Playwright tests. The authors type-checked these examples but did not run them.
+- The handbook is not official React, Meta or React Foundation material.
 
 ## Licensing and attribution
 
