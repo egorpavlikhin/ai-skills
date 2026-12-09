@@ -9,6 +9,7 @@ This repository contains skills for AI coding agents. A skill is a folder with a
 | [dotnet-engineering-handbook](skills/dotnet-engineering-handbook/SKILL.md) | A .NET and C# engineering handbook in 39 chapters. It covers design, data access, testing, performance, delivery, operations, security and C# in Unity. |
 | [unreal-engine-handbook](skills/unreal-engine-handbook/SKILL.md) | An Unreal Engine handbook in 30 chapters. It covers the object model, C++ and Blueprints, rendering and performance, builds, version control, packaging, networking, testing, licensing and engine upgrades. It also has a case study and tabletop exercises. |
 | [react-handbook](skills/react-handbook/SKILL.md) | A React 19 engineering handbook in 30 chapters. It covers the rendering model, state, data fetching, forms and Actions, Server Components, frameworks, styling, accessibility, TypeScript, testing, debugging, the React Compiler, performance, supply chain, delivery, security and migration. It also has a case study and tabletop exercises. |
+| [devops-handbook](skills/devops-handbook/SKILL.md) | A DevOps practices handbook in 34 chapters. It covers CI pipelines, delivery and deployment strategies, feature flags, database migrations, release versioning, infrastructure as code, GitOps, secrets, containers and Kubernetes, hosting choices, observability, SLOs, on-call, incidents, disaster recovery, supply-chain security, platform engineering and cloud cost. It also has a case study, tabletop exercises and review cases. |
 
 ## Repository structure
 
@@ -141,6 +142,41 @@ The authors type-checked the code examples with TypeScript against React 19.3.1.
 - React, Next.js and React Router change often. Examine version-specific claims against the current documentation.
 - Some examples need a server framework or a browser. These examples include Next.js pages, Server Functions and Playwright tests. The authors type-checked these examples but did not run them.
 - The handbook is not official React, Meta or React Foundation material.
+
+## The devops-handbook skill
+
+The handbook gives practical guidance for DevOps practices. It covers the path of a change from a commit to production. It also covers the infrastructure that runs the change and the work that keeps the infrastructure reliable, secure and affordable. Tools are worked examples of a practice. Each chapter contains decision tests, worked examples and a checklist. When practitioners disagree, the chapter gives the conditions for each approach. The last three chapters contain a case study, tabletop exercises and review cases.
+
+### Sources
+
+The authors used the same Hacker News dataset at revision `9370e02`. The latest comment in the dataset is from 8 December 2026. The research had four steps:
+
+1. The authors scanned all 50,602,549 items from February 2007 to December 2026.
+2. A keyword filter found 1,485,589 comments with DevOps tool or practice terms. A second filter removed hiring posts and very short or very long comments. 1,289,815 candidates remained. 323,302 of these candidates are from 2024 to 2026.
+3. The authors ranked the candidates for each of the 34 chapters by term density, reply count and year. The ranked lists held 11,794 comments. The authors read these lists and the parent comments. They also did more searches for each chapter. The authors preferred comments from 2026, then 2025, then 2024. Older comments give history or describe practice that still applies. Examples are the classic outage postmortem threads.
+4. The chapters cite 1,229 comments. The authors examined each cited comment against the dataset.
+
+The cited comments by year:
+
+| Years | Comments |
+| --- | --- |
+| 2015 to 2019 | 34 |
+| 2020 to 2022 | 36 |
+| 2023 | 18 |
+| 2024 | 223 |
+| 2025 | 385 |
+| 2026 | 533 |
+
+The authors examined version-specific claims against official documentation and release pages as of December 2026. The chapters mark recommendations that come from the authors and not from a source.
+
+The authors ran the scripts and small programs in the chapters on sample data. Examples are the canary decision script, the flaky test finder, the burn-rate calculator, the plan checker and the restore drill. The authors parsed the YAML and JSON examples. The authors also rendered the Helm chart and the Kustomize overlays offline.
+
+### Limits
+
+- A Hacker News comment is the report of one person. It does not show industry consensus.
+- DevOps tools and prices change often. Examine version-specific claims and prices against the current documentation.
+- The authors did not validate the Terraform and OpenTofu examples with `terraform validate`. The authors did not run the workflow files on a CI service. The authors did not apply the Kubernetes manifests to a cluster. The authors did not run the PostgreSQL-only SQL. Test each example before you use it.
+- The handbook names many products. It is not official material of any vendor or project.
 
 ## Licensing and attribution
 
