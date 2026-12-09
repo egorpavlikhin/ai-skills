@@ -66,6 +66,8 @@ The authors used the [Hacker News dataset by adhikasp](https://huggingface.co/da
 
 ## Licensing and attribution
 
+The content of this repository uses the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE). You can share and adapt the content for any purpose. You must give attribution to this repository and show the changes that you made.
+
 The handbook text is a new work. It does not contain copies of Hacker News comments. It contains summaries and links to the original comments.
 
 The source dataset uses the [Open Data Commons Attribution License v1.0](https://opendatacommons.org/licenses/by/1-0/). The authors of Hacker News content and Y Combinator keep the rights to that content. For the full attribution, read [NOTICE.md](NOTICE.md).
