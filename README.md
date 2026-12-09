@@ -7,6 +7,7 @@ This repository contains skills for AI coding agents. A skill is a folder with a
 | Skill | Description |
 | --- | --- |
 | [dotnet-engineering-handbook](skills/dotnet-engineering-handbook/SKILL.md) | A .NET and C# engineering handbook in 39 chapters. It covers design, data access, testing, performance, delivery, operations, security and C# in Unity. |
+| [unreal-engine-handbook](skills/unreal-engine-handbook/SKILL.md) | An Unreal Engine handbook in 30 chapters. It covers the object model, C++ and Blueprints, rendering and performance, builds, version control, packaging, networking, testing, licensing and engine upgrades. It also has a case study and tabletop exercises. |
 
 ## Repository structure
 
@@ -72,11 +73,46 @@ Each chapter links to the comments that it uses. The authors examined the techni
 - .NET behavior changes between versions. Examine version-specific claims against the current documentation.
 - The code examples are illustrations. They are not a complete sample application.
 
+## The unreal-engine-handbook skill
+
+The handbook gives practical guidance for Unreal Engine 4 and Unreal Engine 5 projects. Each chapter contains decision tests and worked examples. The last three chapters contain a case study and tabletop exercises for teams.
+
+### Sources
+
+The authors used the same Hacker News dataset at revision `9370e02`. The latest comment in the dataset is from 8 December 2026. The research had four steps:
+
+1. The authors scanned all 50,602,549 items from February 2007 to December 2026. Unreal discussion on Hacker News starts with UE3 and UDK.
+2. A keyword filter found 86,255 comments. A second filter removed hiring posts and comments without engine-specific terms. 12,342 candidate comments remained.
+3. The authors read the candidates and their parent comments for each chapter. The authors preferred comments from 2024 to 2026. Older comments give history or describe behavior that still applies.
+4. The chapters cite 882 comments. The authors examined each cited comment against the dataset.
+
+The cited comments by year:
+
+| Years | Comments |
+| --- | --- |
+| 2009 to 2016 | 55 |
+| 2017 to 2019 | 79 |
+| 2020 to 2022 | 212 |
+| 2023 | 125 |
+| 2024 | 113 |
+| 2025 | 155 |
+| 2026 | 143 |
+
+The authors examined version-specific claims against the Unreal Engine documentation on dev.epicgames.com where possible. Some pages from Epic were not available to the authors. The chapters mark claims that the authors could not confirm.
+
+### Limits
+
+- A Hacker News comment is the report of one person. It does not show industry consensus.
+- Unreal Engine behavior changes between minor versions. Examine version-specific claims against the release notes for your engine version.
+- Nobody compiled the Unreal C++ examples. Build and test each example before you use it.
+- The licensing chapter is not legal advice. Read the current Epic license terms before you make a decision.
+- The handbook is not official Epic Games material.
+
 ## Licensing and attribution
 
 The content of this repository uses the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE). You can share and adapt the content for any purpose. You must give attribution to this repository and show the changes that you made.
 
-The handbook text is a new work. It does not contain copies of Hacker News comments. It contains summaries and links to the original comments.
+Each handbook text is a new work. A handbook does not contain copies of Hacker News comments. A handbook contains summaries and links to the original comments.
 
 The source dataset uses the [Open Data Commons Attribution License v1.0](https://opendatacommons.org/licenses/by/1-0/). The authors of Hacker News content and Y Combinator keep the rights to that content. For the full attribution, read [NOTICE.md](NOTICE.md).
 
