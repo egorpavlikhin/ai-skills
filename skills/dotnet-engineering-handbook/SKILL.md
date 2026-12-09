@@ -1,6 +1,6 @@
 ---
 name: dotnet-engineering-handbook
-description: Practical .NET and C# engineering guidance built from 234 Hacker News practitioner discussions (2024 to 2026) and checked against Microsoft documentation. Use when designing, reviewing or debugging C# libraries, ASP.NET Core APIs, EF Core and SQL data access, background workers and messaging, retries and idempotency, tests and CI, performance and profiling, Native AOT and containers, deployment and observability, security and authorization, desktop or CLI apps, or when modernizing an older .NET system.
+description: Practical .NET and C# engineering guidance drawn from a search of 66,213 Hacker News comments on .NET (2024 to 2026) that cites 234 of them and checked against Microsoft documentation. Use when designing, reviewing or debugging C# libraries, ASP.NET Core APIs, EF Core and SQL data access, background workers and messaging, retries and idempotency, tests and CI, performance and profiling, Native AOT and containers, deployment and observability, security and authorization, desktop or CLI apps, or when modernizing an older .NET system.
 ---
 
 # .NET engineering handbook

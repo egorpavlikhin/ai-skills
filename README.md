@@ -56,7 +56,14 @@ The handbook gives practical guidance for .NET and C# work. Each chapter contain
 
 ### Sources
 
-The authors used the [Hacker News dataset by adhikasp](https://huggingface.co/datasets/adhikasp/hackernews) at revision `9370e02`. They searched comments from January 2024 to December 2026. They selected 234 comments and examined each comment against the dataset. Each chapter links to the comments that it uses. The authors examined the technical claims against Microsoft documentation where possible.
+The authors used the [Hacker News dataset by adhikasp](https://huggingface.co/datasets/adhikasp/hackernews) at revision `9370e02`. The research had four steps:
+
+1. The authors scanned 11,979,132 items from January 2024 to December 2026.
+2. A filter found 66,213 candidate comments. These comments are in .NET threads or contain .NET terms.
+3. The authors read a shortlist of 656 comments. They also did more searches for each chapter.
+4. The chapters cite 234 comments. The authors examined each cited comment against the dataset.
+
+Each chapter links to the comments that it uses. The authors examined the technical claims against Microsoft documentation where possible.
 
 ### Limits
 
