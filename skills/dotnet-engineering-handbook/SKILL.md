@@ -1,11 +1,11 @@
 ---
 name: dotnet-engineering-handbook
-description: Practical .NET and C# engineering guidance drawn from a search of 66,213 Hacker News comments on .NET (2024 to 2026) that cites 234 of them and checked against Microsoft documentation. Use when designing, reviewing or debugging C# libraries, ASP.NET Core APIs, EF Core and SQL data access, background workers and messaging, retries and idempotency, tests and CI, performance and profiling, Native AOT and containers, deployment and observability, security and authorization, desktop or CLI apps, or when modernizing an older .NET system.
+description: Practical .NET and C# engineering guidance. It cites 276 Hacker News comments from 2024 to 2026, chosen from 66,213 candidates, and checks claims against Microsoft documentation. Use when designing, reviewing or debugging C# libraries, ASP.NET Core APIs, EF Core and SQL data access, background workers and messaging, retries and idempotency, tests and CI, performance and profiling, SIMD, Native AOT and containers, deployment and observability, security and authorization, desktop or CLI apps, C# in Unity, or when modernizing an older .NET system.
 ---
 
 # .NET engineering handbook
 
-This skill holds a handbook of 38 chapters in `references/`. Each chapter gives decision tests, worked examples and a review checklist. Each claim links to the Hacker News comment or the documentation it comes from.
+This skill holds a handbook of 39 chapters in `references/`. Each chapter gives decision tests and worked examples. Many chapters end with a review worksheet. Each claim links to the Hacker News comment or the documentation it comes from.
 
 ## How to use this skill
 
@@ -59,3 +59,4 @@ For reading paths across several chapters, read `references/index.md`.
 | Worked application test scenarios | `references/36-application-testing-casebook.md` |
 | Incident and recovery exercises | `references/37-operations-casebook.md` |
 | Worked library and migration cases | `references/38-library-and-migration-casebook.md` |
+| Unity Mono, IL2CPP and Burst, per-frame allocations | `references/39-csharp-in-unity-and-game-runtimes.md` |

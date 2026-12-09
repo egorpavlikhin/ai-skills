@@ -6,7 +6,7 @@ This repository contains skills for AI coding agents. A skill is a folder with a
 
 | Skill | Description |
 | --- | --- |
-| [dotnet-engineering-handbook](skills/dotnet-engineering-handbook/SKILL.md) | A .NET and C# engineering handbook in 38 chapters. It covers design, data access, testing, performance, delivery, operations and security. |
+| [dotnet-engineering-handbook](skills/dotnet-engineering-handbook/SKILL.md) | A .NET and C# engineering handbook in 39 chapters. It covers design, data access, testing, performance, delivery, operations, security and C# in Unity. |
 
 ## Repository structure
 
@@ -56,12 +56,13 @@ The handbook gives practical guidance for .NET and C# work. Each chapter contain
 
 ### Sources
 
-The authors used the [Hacker News dataset by adhikasp](https://huggingface.co/datasets/adhikasp/hackernews) at revision `9370e02`. The research had four steps:
+The authors used the [Hacker News dataset by adhikasp](https://huggingface.co/datasets/adhikasp/hackernews) at revision `9370e02`. The research had five steps:
 
 1. The authors scanned 11,979,132 items from January 2024 to December 2026.
 2. A filter found 66,213 candidate comments. These comments are in .NET threads or contain .NET terms.
 3. The authors read a shortlist of 656 comments. They also did more searches for each chapter.
-4. The chapters cite 234 comments. The authors examined each cited comment against the dataset.
+4. A second pass looked for missed topics. It compared the discussion volume of 59 topics with the coverage in the chapters. Reviewers read 372 more comments on the weakly covered topics.
+5. The chapters cite 276 comments. The authors examined each cited comment against the dataset.
 
 Each chapter links to the comments that it uses. The authors examined the technical claims against Microsoft documentation where possible.
 

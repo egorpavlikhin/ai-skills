@@ -92,6 +92,20 @@ Run the old Windows host and the container against equivalent environment values
 
 Choose what capability remains with Windows. A report renderer that depends on a well-supported Windows-only printing library may be isolated behind a small worker or remain on a Windows deployment. Keep the old worker while its dependencies need that environment and verify the shared queue and message format. Define when Linux adoption would pay for porting or replacing the renderer. The rest of the service can gain a reproducible hosted runtime without changing a component whose business value depends on native behavior. In the final record, name who patches each host, who owns the cross-process boundary and which test verifies it. A platform move is finished when operators can deploy, observe and recover the new host. Repository settings are only one of its deliverables.
 
+## Plan for the breaks that still compile
+
+Threads from 2025 and 2026 described migration costs that a build does not reveal. Put each of these on the plan before you estimate the work.
+
+**Support lifecycle.** .NET Framework 4.8 ships with Windows and follows the Windows support lifecycle. Modern .NET LTS releases get three years of support and STS releases get two. One commenter pointed out that 4.8 can outlive the .NET release you migrate to. Choose an LTS release unless you have a reason not to, and schedule the next upgrade when you finish this one. A migration that ends on an unsupported runtime has to happen again soon. [HN on support windows for 4.8 and modern .NET](https://news.ycombinator.com/item?id=43643175) · [Microsoft .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
+
+**Windows integration.** A practitioner reported that corporate network calls that authenticated under 4.8 failed under modern .NET with the same code. Test every call that depends on Kerberos, NTLM, a proxy or the current Windows identity against the real corporate network early. A developer machine on another network will not show the failure. [HN on Windows authentication after the move](https://news.ycombinator.com/item?id=46055455)
+
+**Runtime presence.** .NET Framework is already installed on Windows. Modern .NET needs an installed shared runtime or a self-contained publish. Another commenter described the version conflicts that come from relying on whatever runtimes a Windows machine already has. Decide the deployment model before the first pilot, and test it on a clean machine. [HN on runtime availability on Windows](https://news.ycombinator.com/item?id=43643218) · [HN on runtime version conflicts](https://news.ycombinator.com/item?id=47023865)
+
+**Data access and packages.** A team that moved a small MVC application and EF6 to ASP.NET Core and EF Core spent several weeks. They rewrote queries that EF Core did not support, added DTOs, built replacements for removed APIs, and replaced NuGet packages that were unmaintained or so little used that they were a supply chain risk. Their conclusion was to test every endpoint and every query. Inventory packages by maintenance status as well as by target framework. [HN on an EF6 and MVC migration](https://news.ycombinator.com/item?id=43643316)
+
+**BinaryFormatter.** `BinaryFormatter` was removed from .NET 9, and its implementation throws. It was never reliable across machines. A 2025 commenter noted that the usual modern workflow of building on Windows or macOS and running in Linux containers breaks it immediately. Find every use before the move, including state that is already persisted in that format. Move live paths to System.Text.Json or another explicit format, and plan a data migration for stored blobs. [HN on BinaryFormatter during migration](https://news.ycombinator.com/item?id=45375259) · [Microsoft BinaryFormatter migration guide](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/)
+
 ## Modernization review worksheet
 
 - State the business or operational problem and identify the smallest coherent change that solves it.

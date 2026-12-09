@@ -74,6 +74,12 @@ For a local tool installed through a .NET tool manifest, verify clean restore an
 
 Test the automation consumers you claim to support. A shell job can initialize with a particular working directory, environment variables, signal forwarding, and credentials that differ from interactive use. A process orchestrator expects consistent exit semantics and may run several times after failure. A log collector may combine streams and truncation settings. Exercise one successful path, one recoverable dependency failure, one validation failure, and a deliberately interrupted run. Produce a release note whenever one of these contracts changes, and retain a mature compatibility path if external scripts have depended on it.
 
+## Start small tools as file-based apps
+
+.NET 10 runs a single C# file without a project: `dotnet run app.cs`. Directives at the top of the file add what a project file would hold, such as `#:package Name@1.2.3`, `#:sdk` and `#:property`. On Unix a shebang line and execute permission make the file directly runnable. A commenter on the announcement listed the earlier routes: `csi`, `.csx` scripts, PowerShell `Add-Type` and .NET Interactive. File-based apps are the route built into the `dotnet` CLI itself. [HN on earlier C# scripting options](https://news.ycombinator.com/item?id=44123330) · [Microsoft on file-based apps](https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps)
+
+Know the costs before you replace shell scripts. `dotnet run` caches the build, so later runs skip compilation. One commenter still measured about half a second of startup, which is too slow for a command that runs inside a tight shell loop. File-based apps publish with native AOT by default. Add `#:property PublishAot=false` if the tool depends on reflection that AOT cannot support. Pin versions in `#:package` lines so a rerun next month restores the same dependencies. When the tool grows tests or more files, `dotnet project convert app.cs` creates an ordinary project from it. To run a published .NET tool once without installing it, use `dotnet tool exec`. [HN on startup cost and build caching](https://news.ycombinator.com/item?id=44123857) · [HN on one-shot tool execution](https://news.ycombinator.com/item?id=44735797) · [Microsoft on dotnet tool exec](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-exec)
+
 ## Review a new command as an external API
 
 - Validate parsing and defaults separately from the operation's business behavior.

@@ -96,6 +96,12 @@ Suppose an export endpoint is fast in a developer test and memory stays stable w
 
 Several solutions may pass single-client benchmarks. Reducing buffer size can cap one part of memory usage but leaves a reader reserved for the whole download. Releasing the reader after a bounded page limits occupancy but needs pagination semantics stable enough for the export. A background worker can spool an artifact and let the web server transfer it independently, at the cost of disk or object storage, time to availability, cleanup, and a job status contract. Compare each against product needs such as point-in-time visibility, maximum export size, secure retention, cancellation, and resume. Run load with the expected mix of slow and fast clients before signing off.
 
+## Batch durable writes behind a completion handle
+
+When many callers each need a durable write, one flush per caller makes the disk or database round trip the bottleneck. A December 2025 practitioner described a pattern used in several .NET messaging implementations. Each caller puts its item and a `TaskCompletionSource` on a local queue. One writer, or a small fixed number, takes a batch from the queue and writes it in one transaction or one flush. The writer then completes or fails every completion source in that batch. The comment pointed to the write processor in Akka.Persistence.Sql as a compact example. [HN on group-commit writers](https://news.ycombinator.com/item?id=46198266)
+
+Use a bounded `Channel<T>` for the queue so producers wait when the writer falls behind. Create each completion source with `TaskCreationOptions.RunContinuationsAsynchronously` so caller continuations do not run on the writer's thread. Close a batch on size, record count or a short time limit, and test that one slow item still makes forward progress. A caller who cancels after its item joined a batch cannot take the write back. Treat that case as an uncertain outcome, as described in the [consistency chapter](21-consistency-and-recovery.md). Databases apply the same idea internally. PostgreSQL's `commit_delay` setting groups commits, and its default is zero. [Microsoft on channels](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels) · [PostgreSQL WAL settings](https://www.postgresql.org/docs/current/runtime-config-wal.html)
+
 ## Review the data path
 
 - Draw the input, decoded form, working representation, and output. Locate any time two full copies coexist.
